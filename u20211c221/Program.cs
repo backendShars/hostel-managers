@@ -1,9 +1,35 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using u20211c221.IAM.Application.Internal.CommandServices;
+using u20211c221.IAM.Application.Internal.OutboundServices;
+using u20211c221.IAM.Application.Internal.QueryServices;
+using u20211c221.IAM.Domain.Repositories;
+using u20211c221.IAM.Domain.Services;
+using u20211c221.IAM.Infrastructure.Hashing.BCrypt.Services;
+using u20211c221.IAM.Infrastructure.Persistence.EFC.Repositories;
+using u20211c221.IAM.Infrastructure.Tokens.JWT.Configuration;
+using u20211c221.IAM.Infrastructure.Tokens.JWT.Services;
+using u20211c221.IAM.Interfaces.ACL;
+using u20211c221.IAM.Interfaces.ACL.Services;
+using u20211c221.Plans.Application.Internal.CommandServices;
+using u20211c221.Plans.Application.Internal.QueryServices;
+using u20211c221.Plans.Domain.Repositories;
+using u20211c221.Plans.Domain.Services;
+using u20211c221.Plans.Infrastructure.Persistence.EFC.Repositories;
+using u20211c221.Profile.Application.Internal.CommandServices;
+using u20211c221.Profile.Application.Internal.QueryServices;
+using u20211c221.Profile.Domain.Repositories;
+using u20211c221.Profile.Domain.Services;
+using u20211c221.Profile.Infrastructure.Persistence.EFC.Repositories;
 using u20211c221.Shared.Domain.Repositories;
 using u20211c221.Shared.Infrastructure.Interfaces.ASP.Configuration;
 using u20211c221.Shared.Infrastructure.Persistence.EFC.Configuration;
 using u20211c221.Shared.Infrastructure.Persistence.EFC.Repositories;
+using u20211c221.Suscriptions.Application.Internal.CommandServices;
+using u20211c221.Suscriptions.Application.Internal.QueryServices;
+using u20211c221.Suscriptions.Domain.Repositories;
+using u20211c221.Suscriptions.Domain.Services;
+using u20211c221.Suscriptions.Infrastructure.Persistence.EFC.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -86,7 +112,30 @@ builder.Services.AddSwaggerGen(options =>
     options.EnableAnnotations();
 });
 
-// Dependency Injection
+// Dependency Suscriptions
+builder.Services.AddScoped<ISuscriptionRepository, SuscriptionRepository>();
+builder.Services.AddScoped<ISuscriptionCommandService, SuscriptionCommandService>(); 
+builder.Services.AddScoped<ISuscriptionQueryService, SuscriptionQueryService>();
+
+// Dependency Plans
+builder.Services.AddScoped<IPlanRepository, PlanRepository>(); 
+builder.Services.AddScoped<IPlanCommandService, PlanCommandService>();
+builder.Services.AddScoped<IPlanQueryService, PlanQueryService>(); 
+
+// Dependency Profiles
+builder.Services.AddScoped<IProfileRepository, ProfileRepository>(); 
+builder.Services.AddScoped<IProfileCommandService, ProfileCommandService>();
+builder.Services.AddScoped<IProfileQueryService, ProfileQueryService>(); 
+
+// TokenSettings Configuration
+builder.Services.Configure<TokenSettings>(builder.Configuration.GetSection("TokenSettings"));
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserCommandService, UserCommandService>();
+builder.Services.AddScoped<IUserQueryService, UserQueryService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IHashingService, HashingService>();
+builder.Services.AddScoped<IIamContextFacade, IamContextFacade>();
+
 
 // Shared Bounded Context
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -114,6 +163,8 @@ app.UseCors("AllowAllPolicy");
 
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

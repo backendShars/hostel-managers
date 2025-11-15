@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\python\\aplicaciones-web\\u20211c221\\u20211c221.csproj": {}
+    "D:\\angel\\hostel-managers\\u20211c221\\u20211c221.csproj": {}
   },
   "projects": {
-    "D:\\python\\aplicaciones-web\\u20211c221\\u20211c221.csproj": {
+    "D:\\angel\\hostel-managers\\u20211c221\\u20211c221.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\python\\aplicaciones-web\\u20211c221\\u20211c221.csproj",
+        "projectUniqueName": "D:\\angel\\hostel-managers\\u20211c221\\u20211c221.csproj",
         "projectName": "u20211c221",
-        "projectPath": "D:\\python\\aplicaciones-web\\u20211c221\\u20211c221.csproj",
+        "projectPath": "D:\\angel\\hostel-managers\\u20211c221\\u20211c221.csproj",
         "packagesPath": "C:\\Users\\USUARIO\\.nuget\\packages\\",
-        "outputPath": "D:\\python\\aplicaciones-web\\u20211c221\\obj\\",
+        "outputPath": "D:\\angel\\hostel-managers\\u20211c221\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
