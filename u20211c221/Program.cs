@@ -71,13 +71,13 @@ builder.Services.AddSwaggerGen(options =>
     options.SwaggerDoc("v1",
         new OpenApiInfo
         {
-            Title = "Desarrollo de Proyecto Personal",
+            Title = "Backend Development for Web Applications - HostelManagers",
             Version = "v1",
-            Description = "Este es un proyecto del curso de aplicaciones web de la UPC",
+            Description = "This is a project developed by Software Engineering students from the Web Applications course.",
             TermsOfService = new Uri("https://github.com/velardesoft"),
             Contact = new OpenApiContact
             {
-                Name = "Néstor Velarde Gonzales",
+                Name = "Todos los Integrantes de HostelManagers",
                 Email = "u20211c221@upc.edu.pe"
             },
             License = new OpenApiLicense
